@@ -20,6 +20,13 @@ in
       nerdfont: true
       agent: claude
       status_format: false
+      mode: session
+      window_prefix: "{project}-"
+      files:
+        copy:
+          - .envrc
+      post_create:
+        - '[ ! -f .envrc ] || direnv allow .'
     '';
 
     # status_format is off so workmux doesn't rewrite the formats per session.
