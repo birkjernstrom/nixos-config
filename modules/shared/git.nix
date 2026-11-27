@@ -14,6 +14,7 @@ in
     home.packages = with pkgs; [
       git
       gh          # GitHub CLI
+      hunk        # TUI diff viewer
     ] ++ (with inputs.nixpkgs-stable;
     [
       delta       # Git diff viewer
@@ -66,6 +67,9 @@ in
           navigate = true;
           light = false;
         };
+        difftool.hunk = {
+          cmd = "hunk difftool \"$LOCAL\" \"$REMOTE\" \"$MERGED\"";
+        };
         merge = {
           conflictstyle = "diff3";
         };
@@ -106,6 +110,9 @@ in
         "gc" = "git commit";
         "gcm" = "git commit -m";
         "gd" = "git diff";
+        "hd" = "hunk diff";
+        "hds" = "hunk diff --staged";
+        "hs" = "hunk show";
       };
     };
   };
