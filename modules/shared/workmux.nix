@@ -37,6 +37,8 @@ in
       bind a display-popup -h 30 -w 100 -E "workmux dashboard"
       bind W display-popup -h 30 -w 100 -E "workmux dashboard --tab worktrees"
       bind C-t run-shell "workmux sidebar"
+      bind -r C-n run-shell "workmux sidebar next"
+      bind -r C-p run-shell "workmux sidebar prev"
       bind A run-shell "workmux last-done"
       bind Tab run-shell "workmux last-agent"
     '';
