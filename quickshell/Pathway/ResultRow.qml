@@ -75,6 +75,8 @@ Rectangle {
                 return Theme.agentWaiting;
             if (root.item.kind === "agent-working")
                 return Theme.agentWorking;
+            if (root.item.kind === "agent-done")
+                return Theme.agentDone;
             return Theme.fgDim;
         }
         visible: !icon.visible && !root.section
@@ -100,7 +102,7 @@ Rectangle {
         anchors.rightMargin: 10
         anchors.verticalCenter: parent.verticalCenter
         spacing: 10
-        visible: !root.section
+        visible: !root.section && !root.item.columns
 
         StyledText {
             // Takes its natural width and no more, so the subtitle gets all the
@@ -127,6 +129,34 @@ Rectangle {
             color: Theme.fgDim
             elide: Text.ElideRight
             visible: text !== ""
+        }
+    }
+
+    RowLayout {
+        anchors.left: icon.right
+        anchors.leftMargin: 12
+        anchors.right: parent.right
+        anchors.rightMargin: 12
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 16
+        visible: !!root.item.columns
+
+        Repeater {
+            model: root.item.columns ?? []
+
+            StyledText {
+                required property var modelData
+
+                Layout.preferredWidth: modelData.width ?? -1
+                Layout.fillWidth: !modelData.width
+                Layout.minimumWidth: 0
+                text: modelData.text
+                textFormat: Text.StyledText
+                color: modelData.color ?? (root.selected ? Theme.fgSubtle : Theme.fgDim)
+                horizontalAlignment: modelData.right ? Text.AlignRight : Text.AlignLeft
+                font.family: modelData.mono ? Theme.fontMono : Theme.fontFamily
+                elide: Text.ElideRight
+            }
         }
     }
 

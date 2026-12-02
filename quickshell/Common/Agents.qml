@@ -10,6 +10,7 @@ Singleton {
     readonly property int staleAfter: 3600
 
     property var agents: []
+    property var diffs: ({})
 
     readonly property int total: root.agents.length
     readonly property int waiting: root._count("waiting")
@@ -26,6 +27,11 @@ Singleton {
         listProc.running = true;
     }
 
+    function refreshGit(): void {
+        gitProc.command = ["sh", "-c", 'for d; do printf "%s\\t%s\\n" "$d" "$(git -C "$d" diff --shortstat HEAD 2>/dev/null)"; done', "sh", ...new Set(root.agents.map(a => a.workdir))];
+        gitProc.running = true;
+    }
+
     function jump(pane: string): void {
         Quickshell.execDetached(["sh", "-c", 'export TMUX_TMPDIR="$XDG_RUNTIME_DIR"; tmux switch-client -t "$1" \\; select-window -t "$1" \\; select-pane -t "$1" && hyprctl dispatch \'hl.dsp.focus({ window = "class:com.mitchellh.ghostty" })\'', "sh", pane]);
     }
@@ -36,13 +42,8 @@ Singleton {
 
     function age(agent): string {
         const s = agent.elapsed_secs ?? 0;
-        if (s < 60)
-            return `${s}s`;
-        if (s < 3600)
-            return `${Math.floor(s / 60)}m`;
-        if (s < 86400)
-            return `${Math.floor(s / 3600)}h`;
-        return `${Math.floor(s / 86400)}d`;
+        const pad = n => String(n).padStart(2, "0");
+        return `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
     }
 
     Process {
@@ -58,6 +59,23 @@ Singleton {
                 const agents = (JSON.parse(collector.text).agents ?? []).filter(a => a.status !== "done" || a.elapsed_secs < root.staleAfter);
                 root.agents = agents.sort((a, b) => (root._rank[a.status] ?? 3) - (root._rank[b.status] ?? 3) || a.elapsed_secs - b.elapsed_secs);
             } catch (e) {}
+        }
+    }
+
+    Process {
+        id: gitProc
+
+        stdout: StdioCollector {
+            id: gitOut
+        }
+        onExited: {
+            const diffs = {};
+            for (const line of gitOut.text.split("\n")) {
+                const [dir, stat] = line.split("\t");
+                if (stat)
+                    diffs[dir] = { add: +(stat.match(/(\d+) insertion/)?.[1] ?? 0), del: +(stat.match(/(\d+) deletion/)?.[1] ?? 0) };
+            }
+            root.diffs = diffs;
         }
     }
 

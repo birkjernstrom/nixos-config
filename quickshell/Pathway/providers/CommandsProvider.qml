@@ -54,6 +54,7 @@ Singleton {
             kind: "module",
             activate: () => {
                 Agents.refresh();
+                Agents.refreshGit();
                 Nav.pushScope(AgentsProvider, "Agents");
             }
         },

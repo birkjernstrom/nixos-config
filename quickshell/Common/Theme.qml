@@ -42,6 +42,7 @@ Singleton {
     readonly property color agentWorking: Themes.base0D
     readonly property color agentWaiting: Themes.base0A
     readonly property color agentIdle: Themes.base03
+    readonly property color agentDone: Themes.base0B
 
     // The first of the cool accents that stays legible on the card, else text.
     readonly property color chatLink: {

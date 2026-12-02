@@ -49,6 +49,7 @@ ShellRoot {
 
         function agents(): void {
             Agents.refresh();
+            Agents.refreshGit();
             pathway.showScoped(AgentsProvider, "Agents");
         }
 

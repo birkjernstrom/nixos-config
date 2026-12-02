@@ -6,12 +6,34 @@ import qs.Common
 Singleton {
     id: root
 
+    readonly property bool wide: true
+
+    function git(a): string {
+        const d = Agents.diffs[a.workdir];
+        if (!d)
+            return "-";
+        return `<font color="${Themes.base0B}">+${d.add}</font> <font color="${Themes.base08}">-${d.del}</font>`;
+    }
+
+    readonly property var label: ({ waiting: "needs input", working: "working", done: "done" })
+
+    function tint(a): color {
+        return a.status === "waiting" ? Theme.agentWaiting : a.status === "working" ? Theme.agentWorking : Theme.agentDone;
+    }
+
     readonly property var items: Agents.agents.map(a => ({
                 id: `agent:${a.pane_id}`,
-                name: Agents.title(a) || a.worktree,
-                subtitle: [`${a.status} ${Agents.age(a)}`, a.project, a.branch, `tmux:${a.session}`].join(" · "),
+                name: a.worktree,
+                columns: [
+                    { text: a.project, width: 150 },
+                    { text: a.branch && a.branch !== a.worktree ? `${a.worktree} <font color="${Theme.fgSubtle}">${a.branch}</font>` : a.worktree, width: 220, color: Theme.fg },
+                    { text: root.git(a), width: 140, mono: true },
+                    { text: Agents.title(a) },
+                    { text: `<b>${root.label[a.status] ?? a.status}</b>`, width: 100, color: root.tint(a) },
+                    { text: Agents.age(a), width: 80, right: true, mono: true, color: a.status === "done" ? undefined : root.tint(a) }
+                ],
                 icon: "",
-                keywords: [a.project, a.worktree, a.branch, a.session, a.status],
+                keywords: [a.project, a.worktree, a.branch, a.session, a.status, Agents.title(a)],
                 kind: `agent-${a.status}`,
                 frecency: false,
                 activate: () => Agents.jump(a.pane_id)
