@@ -10,6 +10,8 @@ BarItem {
     visible: Agents.total > 0
     interactive: true
 
+    readonly property color tint: Agents.overall === "waiting" ? Theme.agentWaiting : Agents.overall === "working" ? Theme.agentWorking : Theme.agentIdle
+
     onClicked: Quickshell.execDetached(["qs", "ipc", "call", "pathway", "agents"])
 
     tooltip: [Agents.waiting > 0 ? `${Agents.waiting} waiting` : "", Agents.working > 0 ? `${Agents.working} working` : "", `${Agents.total} total`].filter(p => p !== "").join(" · ")
@@ -19,31 +21,15 @@ BarItem {
 
         Icon {
             Layout.alignment: Qt.AlignVCenter
-            glyph: Icons.agent(Agents.working > 0 ? "working" : "done")
-            color: Agents.working > 0 ? Theme.agentWorking : Theme.agentIdle
+            glyph: Icons.agentBar
+            color: root.tint
         }
 
         StyledText {
             Layout.alignment: Qt.AlignVCenter
             Layout.leftMargin: 2
             text: Agents.total
-            color: Agents.working > 0 ? Theme.agentWorking : Theme.agentIdle
-        }
-
-        Icon {
-            Layout.alignment: Qt.AlignVCenter
-            Layout.leftMargin: 6
-            visible: Agents.waiting > 0
-            glyph: Icons.agentWaiting
-            color: Theme.agentWaiting
-        }
-
-        StyledText {
-            Layout.alignment: Qt.AlignVCenter
-            Layout.leftMargin: 2
-            visible: Agents.waiting > 0
-            text: Agents.waiting
-            color: Theme.agentWaiting
+            color: root.tint
         }
     }
 }

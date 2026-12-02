@@ -52,6 +52,10 @@ Singleton {
         "󰦝": { w: 600, h: 734, cx: 300, cy: 356 },  // U+F099D shield-lock.1
         "󰰜": { w: 600, h: 600, cx: 300, cy: 356 },  // U+F0C1C alpha-q-circle
         "󰨛": { w: 600, h: 360, cx: 300, cy: 356 },  // U+F0A1B vhs
+        "󰚩": { w: 600, h: 544, cx: 300, cy: 356 },  // U+F06A9 robot
+        "󰪡": { w: 600, h: 600, cx: 300, cy: 356 },  // U+F0AA1 circle-slice-4
+        "󰀨": { w: 600, h: 600, cx: 300, cy: 356 },  // U+F0028 alert-circle
+        "󰗠": { w: 600, h: 600, cx: 300, cy: 356 },  // U+F05E0 check-circle.1
         "󰍬": { w: 600, h: 816, cx: 300, cy: 356 },  // U+F036C microphone.1
         "󰍭": { w: 600, h: 632, cx: 300, cy: 356 },  // U+F036D microphone-off
         "󰍉": { w: 600, h: 600, cx: 300, cy: 356 },  // U+F0349 magnify

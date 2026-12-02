@@ -46,6 +46,7 @@ Singleton {
     readonly property string tailscaleExitNode: "󰰜"
     readonly property string tailscaleOff: "󰨛"
 
+    readonly property string agentBar: "󰚩"
     readonly property string agentWorking: "󰪡"
     readonly property string agentWaiting: "󰀨"
     readonly property string agentIdle: "󰗠"
