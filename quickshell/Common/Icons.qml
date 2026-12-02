@@ -46,6 +46,18 @@ Singleton {
     readonly property string tailscaleExitNode: "󰰜"
     readonly property string tailscaleOff: "󰨛"
 
+    readonly property string agentWorking: "󰪡"
+    readonly property string agentWaiting: "󰀨"
+    readonly property string agentIdle: "󰗠"
+
+    function agent(state) {
+        if (state === "waiting")
+            return root.agentWaiting;
+        if (state === "working")
+            return root.agentWorking;
+        return root.agentIdle;
+    }
+
 
     readonly property string microphone: "󰍬"
     readonly property string microphoneOff: "󰍭"

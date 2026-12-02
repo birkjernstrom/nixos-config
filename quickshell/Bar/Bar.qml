@@ -80,6 +80,8 @@ Scope {
                 // network, battery, hard against the edge.
                 DictationStatus {}
 
+                AgentStatus {}
+
                 DoNotDisturbStatus {}
 
                 Caffeinated {}

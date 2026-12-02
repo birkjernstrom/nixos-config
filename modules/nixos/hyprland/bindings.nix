@@ -60,6 +60,7 @@ in
       (bind "Apps: Open file manager" (mod "E") (execLua "fileManager"))
       (bind "Launcher: Open Pathway" (mod "space") (execLua "menu"))
       (bind "Launcher: Open clipboard history" (mod "V") (execLua "clipboard"))
+      (bind "Launcher: Show agents" (mod "A") (exec "qs ipc call pathway agents"))
       (bind "Launcher: Show keybinds" (mod "SHIFT + K") (exec "qs ipc call pathway keybinds"))
 
       (bind "Windows: Close window" (mod "W") (lua "hl.dsp.window.close()"))

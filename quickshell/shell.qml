@@ -47,6 +47,11 @@ ShellRoot {
             pathway.showScoped(ThemeProvider, "Theme");
         }
 
+        function agents(): void {
+            Agents.refresh();
+            pathway.showScoped(AgentsProvider, "Agents");
+        }
+
         function keybinds(): void {
             KeybindsProvider.refresh();
             pathway.showScoped(KeybindsProvider, "Keybinds");

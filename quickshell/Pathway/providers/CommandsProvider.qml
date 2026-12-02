@@ -46,6 +46,18 @@ Singleton {
             }
         },
         {
+            id: "command:agents",
+            name: "Agents",
+            subtitle: "Jump to a running workmux agent",
+            icon: "",
+            keywords: ["agents", "workmux", "claude", "tmux", "worktree", "sessions"],
+            kind: "module",
+            activate: () => {
+                Agents.refresh();
+                Nav.pushScope(AgentsProvider, "Agents");
+            }
+        },
+        {
             id: "command:dnd",
             name: "Do Not Disturb",
             subtitle: "Toggle notifications",
