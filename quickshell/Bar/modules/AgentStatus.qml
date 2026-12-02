@@ -22,12 +22,14 @@ BarItem {
         Icon {
             Layout.alignment: Qt.AlignVCenter
             glyph: Icons.agentBar
+            offsetY: 1
             color: root.tint
         }
 
         StyledText {
             Layout.alignment: Qt.AlignVCenter
-            Layout.leftMargin: 2
+            Layout.leftMargin: 5
+            Layout.topMargin: 2
             text: Agents.total
             color: root.tint
         }
