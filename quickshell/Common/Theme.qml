@@ -39,10 +39,15 @@ Singleton {
     // use their text colour, the darkest they have.
     readonly property color workspaceActiveFg: Themes.light ? root.fg : "white"
 
-    readonly property color agentWorking: Themes.base0D
+    readonly property color agentWorking: root._tinted(Themes.base0D, "#6b9bd1")
     readonly property color agentWaiting: Themes.base0A
     readonly property color agentIdle: Themes.base03
-    readonly property color agentDone: Themes.base0B
+    readonly property color agentDone: root._tinted(Themes.base0B, "#7fb07f")
+
+    // Monochrome themes keep their accent slots grey; agent states still need hue.
+    function _tinted(c: color, fallback: color): color {
+        return c.hslSaturation < 0.15 ? fallback : c;
+    }
 
     // The first of the cool accents that stays legible on the card, else text.
     readonly property color chatLink: {

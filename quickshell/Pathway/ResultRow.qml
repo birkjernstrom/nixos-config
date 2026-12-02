@@ -138,7 +138,7 @@ Rectangle {
         anchors.right: parent.right
         anchors.rightMargin: 12
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 16
+        spacing: 12
         visible: !!root.item.columns
 
         Repeater {
